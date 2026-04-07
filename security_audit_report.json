@@ -1,0 +1,220 @@
+{
+  "timestamp": "2024-01-01T00:00:00Z",
+  "overall_score": 90,
+  "grade": "A",
+  "categories": {
+    "terraform_security": {
+      "encryption": [
+        "main.tf: \u2705 Database encryption enabled",
+        "main.tf: \u2705 KMS encryption configured",
+        "outputs.tf: \u2705 KMS encryption configured",
+        "main.tf: \u2705 KMS encryption configured",
+        "main.tf: \u2705 S3 KMS encryption enabled",
+        "main.tf: \u2705 Encryption configuration found",
+        "main.tf: \u2705 S3 KMS encryption enabled",
+        "main.tf: \u2705 Encryption configuration found",
+        "main.tf: \u2705 S3 KMS encryption enabled",
+        "main.tf: \u2705 Encryption configuration found",
+        "main.tf: \u2705 KMS encryption configured",
+        "main.tf: \u2705 KMS encryption configured"
+      ],
+      "access_control": [
+        "main.tf: \u2705 S3 public ACLs blocked",
+        "main.tf: \u2705 S3 public buckets restricted",
+        "main.tf: \u2705 S3 public ACLs blocked",
+        "main.tf: \u2705 S3 public buckets restricted"
+      ],
+      "network_security": [
+        "main.tf: \u2705 Private subnets configured",
+        "main.tf: \u2705 Network ACLs configured",
+        "outputs.tf: \u2705 Private subnets configured",
+        "main.tf: \u2705 Private subnets configured",
+        "variables.tf: \u2705 Private subnets configured",
+        "main.tf: \u2705 Database not publicly accessible",
+        "main.tf: \u2705 Security groups configured",
+        "main.tf: \u2705 Private subnets configured",
+        "variables.tf: \u2705 Private subnets configured",
+        "main.tf: \u2705 Private subnets configured",
+        "main.tf: \u2705 Network ACLs configured",
+        "outputs.tf: \u2705 Private subnets configured",
+        "variables.tf: \u2705 Network ACLs configured"
+      ],
+      "secrets_management": [],
+      "compliance": []
+    },
+    "secrets_management": {
+      "hardcoded_secrets": [],
+      "secure_patterns": [
+        "main.tf: \u2705 AWS Secrets Manager used",
+        "main.tf: \u2705 Random password generation",
+        "main.tf: \u2705 KMS encryption key referenced",
+        "outputs.tf: \u2705 KMS encryption key referenced",
+        "main.tf: \u2705 KMS encryption key referenced",
+        "variables.tf: \u2705 KMS encryption key referenced",
+        "main.tf: \u2705 KMS encryption key referenced",
+        "variables.tf: \u2705 KMS encryption key referenced",
+        "main.tf: \u2705 AWS Secrets Manager used",
+        "main.tf: \u2705 Random password generation",
+        "main.tf: \u2705 KMS encryption key referenced",
+        "outputs.tf: \u2705 AWS Secrets Manager used",
+        "outputs.tf: \u2705 Random password generation",
+        "variables.tf: \u2705 KMS encryption key referenced",
+        "main.tf: \u2705 AWS Secrets Manager used",
+        "main.tf: \u2705 KMS encryption key referenced",
+        "outputs.tf: \u2705 AWS Secrets Manager used",
+        "outputs.tf: \u2705 KMS encryption key referenced",
+        "security_audit.py: \u2705 AWS Secrets Manager used",
+        "security_audit.py: \u2705 Random password generation",
+        "security_audit.py: \u2705 Secret referenced from Secrets Manager",
+        "security_audit.py: \u2705 KMS encryption key referenced",
+        "terraform_integration.py: \u2705 KMS encryption key referenced",
+        "security_automation.py: \u2705 KMS encryption key referenced",
+        "conftest.py: \u2705 KMS encryption key referenced",
+        "test_integration.py: \u2705 KMS encryption key referenced",
+        "test_security.py: \u2705 KMS encryption key referenced"
+      ],
+      "recommendations": [
+        "\u2705 No hardcoded secrets detected",
+        "\u2705 Secure secret management patterns detected"
+      ]
+    },
+    "network_security": {
+      "security_groups": [
+        "main.tf: \u2705 Specific protocol defined",
+        "main.tf: \u26a0\ufe0f Open to internet (0.0.0.0/0)",
+        "main.tf: \u2705 Specific protocol defined",
+        "main.tf: \u26a0\ufe0f Open to internet (0.0.0.0/0)",
+        "main.tf: \u2705 Specific protocol defined",
+        "main.tf: \u26a0\ufe0f Open to internet (0.0.0.0/0)",
+        "main.tf: \u2705 Security groups referenced",
+        "main.tf: \u2705 Specific protocol defined"
+      ],
+      "network_isolation": [
+        "main.tf: \u2705 Private subnets configured",
+        "main.tf: \u2139\ufe0f Public subnets configured",
+        "main.tf: \u2705 NAT Gateway enabled",
+        "main.tf: \u2705 Network ACLs configured",
+        "outputs.tf: \u2705 Private subnets configured",
+        "outputs.tf: \u2139\ufe0f Public subnets configured",
+        "main.tf: \u2705 Private subnets configured",
+        "main.tf: \u2139\ufe0f Public subnets configured",
+        "variables.tf: \u2705 Private subnets configured",
+        "variables.tf: \u2139\ufe0f Public subnets configured",
+        "main.tf: \u2705 Private subnets configured",
+        "variables.tf: \u2705 Private subnets configured",
+        "main.tf: \u2705 Private subnets configured",
+        "main.tf: \u2139\ufe0f Public subnets configured",
+        "main.tf: \u2705 Network ACLs configured",
+        "main.tf: \u2705 VPC Endpoints configured",
+        "outputs.tf: \u2705 Private subnets configured",
+        "outputs.tf: \u2139\ufe0f Public subnets configured",
+        "outputs.tf: \u2705 VPC Endpoints configured",
+        "variables.tf: \u2705 Network ACLs configured"
+      ],
+      "access_control": [],
+      "recommendations": [
+        "\u26a0\ufe0f Restrict security group rules to specific IP ranges",
+        "\u2705 Network security configurations appear well-structured"
+      ]
+    },
+    "iam_permissions": {
+      "roles": [
+        "\u2705 6 IAM roles defined in security module"
+      ],
+      "policies": [
+        "main.tf: \u2705 Service-specific role configured",
+        "outputs.tf: \u2705 Service-specific role configured",
+        "main.tf: \u2705 Service-specific role configured",
+        "main.tf: \u2705 Service-specific role configured"
+      ],
+      "best_practices": [
+        "\u2705 Dedicated security module found"
+      ],
+      "recommendations": [
+        "\u2705 Consider regular IAM access reviews"
+      ]
+    },
+    "compliance": {
+      "SOC2": {
+        "score": 100.0,
+        "requirements": [],
+        "met": [
+          "Encryption at rest",
+          "Encryption in transit",
+          "Access logging",
+          "Network segmentation",
+          "Backup procedures",
+          "Monitoring and alerting"
+        ],
+        "missing": []
+      },
+      "PCI_DSS": {
+        "score": 100.0,
+        "requirements": [],
+        "met": [
+          "Network security",
+          "Data encryption",
+          "Access control",
+          "Monitoring",
+          "Regular testing"
+        ],
+        "missing": []
+      },
+      "HIPAA": {
+        "score": 50.0,
+        "requirements": [],
+        "met": [
+          "encryption",
+          "backup"
+        ],
+        "missing": [
+          "access_control",
+          "audit_logs"
+        ]
+      },
+      "GDPR": {
+        "score": 0.0,
+        "requirements": [],
+        "met": [],
+        "missing": [
+          "data_encryption",
+          "access_logging",
+          "data_retention",
+          "privacy"
+        ]
+      }
+    },
+    "container_security": {
+      "dockerfile": [
+        "\u2705 Non-root user configured",
+        "\u2705 File ownership properly set"
+      ],
+      "ecs_security": [],
+      "image_security": [],
+      "recommendations": [
+        "\u2705 Enable container image scanning",
+        "\u2705 Use minimal base images",
+        "\u2705 Run containers as non-root users",
+        "\u2705 Implement runtime security monitoring"
+      ]
+    }
+  },
+  "recommendations": [
+    "\u2705 No hardcoded secrets detected",
+    "\u2705 Enable container image scanning",
+    "\u2705 Implement runtime security monitoring",
+    "\u26a0\ufe0f Restrict security group rules to specific IP ranges",
+    "\u2705 Network security configurations appear well-structured",
+    "\u2705 Consider regular IAM access reviews",
+    "\u2705 Use minimal base images",
+    "\u2705 Run containers as non-root users",
+    "\u2705 Secure secret management patterns detected"
+  ],
+  "critical_issues": [],
+  "compliance_scores": {
+    "SOC2": 100.0,
+    "PCI_DSS": 100.0,
+    "HIPAA": 50.0,
+    "GDPR": 0.0
+  }
+}

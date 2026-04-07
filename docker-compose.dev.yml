@@ -1,0 +1,41 @@
+# ZDIMP Development Docker Compose
+# Lightweight development services only
+
+version: '3.8'
+
+services:
+  # PostgreSQL for development
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=zdimp
+      - POSTGRES_USER=zdimp_user
+      - POSTGRES_PASSWORD=dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # Redis for development
+  redis:
+    image: redis:7-alpine
+    command: redis-server --requirepass dev_password
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_dev_data:/data
+    restart: unless-stopped
+
+  # Adminer for database management
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+volumes:
+  postgres_dev_data:
+  redis_dev_data:

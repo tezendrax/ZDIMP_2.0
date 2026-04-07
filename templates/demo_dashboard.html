@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZDIMP Demo - Real-Time Migration Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .progress-bar {
+            transition: width 0.3s ease-in-out;
+        }
+        .metric-card {
+            transition: transform 0.2s ease-in-out;
+        }
+        .metric-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-database text-3xl text-white"></i>
+                    <h1 class="text-2xl font-bold">ZDIMP Demo Platform</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-3 h-3 bg-green-400 rounded-full pulse-animation"></div>
+                        <span class="text-sm">Live Demo</span>
+                    </div>
+                    <button id="refreshBtn" class="bg-white bg-opacity-20 px-4 py-2 rounded-lg hover:bg-opacity-30 transition">
+                        <i class="fas fa-sync-alt mr-2"></i>Refresh
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        <!-- Demo Controls -->
+        <div class="glass-effect rounded-xl p-6 mb-8">
+            <h2 class="text-xl font-bold mb-4 flex items-center">
+                <i class="fas fa-play-circle mr-3 text-green-400"></i>
+                Migration Demo Controls
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Source Database</label>
+                    <select id="sourceDb" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2">
+                        <option value="sqlite">SQLite (Local)</option>
+                        <option value="mysql">MySQL (Simulated)</option>
+                        <option value="postgresql">PostgreSQL (Simulated)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Target Database</label>
+                    <select id="targetDb" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2">
+                        <option value="sqlite">SQLite (Local)</option>
+                        <option value="mysql">MySQL (Simulated)</option>
+                        <option value="postgresql">PostgreSQL (Simulated)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Migration Strategy</label>
+                    <select id="strategy" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2">
+                        <option value="demo">Demo Migration</option>
+                        <option value="realtime">Real-time Sync</option>
+                        <option value="batch">Batch Processing</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-4 flex space-x-4">
+                <button id="startMigration" class="bg-green-600 hover:bg-green-700 px-6 py-2 rounded-lg transition flex items-center">
+                    <i class="fas fa-play mr-2"></i>Start Migration
+                </button>
+                <button id="stopMigration" class="bg-red-600 hover:bg-red-700 px-6 py-2 rounded-lg transition flex items-center" disabled>
+                    <i class="fas fa-stop mr-2"></i>Stop Migration
+                </button>
+                <button id="resetDemo" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg transition flex items-center">
+                    <i class="fas fa-refresh mr-2"></i>Reset Demo
+                </button>
+            </div>
+        </div>
+
+        <!-- Real-time Metrics -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="metric-card glass-effect rounded-xl p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-300">Migration Progress</p>
+                        <p class="text-2xl font-bold" id="progressPercent">0%</p>
+                    </div>
+                    <i class="fas fa-chart-line text-3xl text-blue-400"></i>
+                </div>
+                <div class="mt-4">
+                    <div class="w-full bg-gray-700 rounded-full h-2">
+                        <div id="progressBar" class="bg-blue-500 h-2 rounded-full progress-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card glass-effect rounded-xl p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-300">Records/Second</p>
+                        <p class="text-2xl font-bold" id="recordsPerSecond">0</p>
+                    </div>
+                    <i class="fas fa-tachometer-alt text-3xl text-green-400"></i>
+                </div>
+            </div>
+
+            <div class="metric-card glass-effect rounded-xl p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-300">CPU Usage</p>
+                        <p class="text-2xl font-bold" id="cpuUsage">0%</p>
+                    </div>
+                    <i class="fas fa-microchip text-3xl text-yellow-400"></i>
+                </div>
+            </div>
+
+            <div class="metric-card glass-effect rounded-xl p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-300">Memory Usage</p>
+                        <p class="text-2xl font-bold" id="memoryUsage">0%</p>
+                    </div>
+                    <i class="fas fa-memory text-3xl text-purple-400"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts and Visualizations -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- Migration Progress Chart -->
+            <div class="glass-effect rounded-xl p-6">
+                <h3 class="text-lg font-bold mb-4 flex items-center">
+                    <i class="fas fa-chart-area mr-2 text-blue-400"></i>
+                    Migration Progress
+                </h3>
+                <canvas id="progressChart" width="400" height="200"></canvas>
+            </div>
+
+            <!-- System Performance Chart -->
+            <div class="glass-effect rounded-xl p-6">
+                <h3 class="text-lg font-bold mb-4 flex items-center">
+                    <i class="fas fa-chart-line mr-2 text-green-400"></i>
+                    System Performance
+                </h3>
+                <canvas id="performanceChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+
+        <!-- Database Statistics -->
+        <div class="glass-effect rounded-xl p-6 mb-8">
+            <h3 class="text-lg font-bold mb-4 flex items-center">
+                <i class="fas fa-database mr-2 text-purple-400"></i>
+                Database Statistics
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="text-md font-semibold mb-3 text-blue-300">Source Database</h4>
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span>Users:</span>
+                            <span id="sourceUsers">0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Orders:</span>
+                            <span id="sourceOrders">0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Products:</span>
+                            <span id="sourceProducts">0</span>
+                        </div>
+                        <div class="flex justify-between font-bold">
+                            <span>Total:</span>
+                            <span id="sourceTotal">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-md font-semibold mb-3 text-green-300">Target Database</h4>
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span>Users:</span>
+                            <span id="targetUsers">0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Orders:</span>
+                            <span id="targetOrders">0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Products:</span>
+                            <span id="targetProducts">0</span>
+                        </div>
+                        <div class="flex justify-between font-bold">
+                            <span>Total:</span>
+                            <span id="targetTotal">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real-time Data Sources -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Weather Data -->
+            <div class="glass-effect rounded-xl p-6">
+                <h4 class="text-lg font-bold mb-3 flex items-center">
+                    <i class="fas fa-cloud-sun mr-2 text-yellow-400"></i>
+                    Weather Data
+                </h4>
+                <div id="weatherData" class="text-sm">
+                    <p>Loading...</p>
+                </div>
+            </div>
+
+            <!-- Crypto Prices -->
+            <div class="glass-effect rounded-xl p-6">
+                <h4 class="text-lg font-bold mb-3 flex items-center">
+                    <i class="fas fa-coins mr-2 text-yellow-500"></i>
+                    Crypto Prices
+                </h4>
+                <div id="cryptoData" class="text-sm">
+                    <p>Loading...</p>
+                </div>
+            </div>
+
+            <!-- News Feed -->
+            <div class="glass-effect rounded-xl p-6">
+                <h4 class="text-lg font-bold mb-3 flex items-center">
+                    <i class="fas fa-newspaper mr-2 text-red-400"></i>
+                    Tech News
+                </h4>
+                <div id="newsData" class="text-sm max-h-32 overflow-y-auto">
+                    <p>Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Migration Log -->
+        <div class="glass-effect rounded-xl p-6">
+            <h3 class="text-lg font-bold mb-4 flex items-center">
+                <i class="fas fa-list-alt mr-2 text-indigo-400"></i>
+                Migration Log
+            </h3>
+            <div id="migrationLog" class="bg-gray-800 rounded-lg p-4 h-64 overflow-y-auto font-mono text-sm">
+                <p class="text-gray-400">Migration log will appear here...</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Global variables
+        let migrationId = null;
+        let progressChart = null;
+        let performanceChart = null;
+        let websocket = null;
+        let isMigrationRunning = false;
+
+        // Initialize charts
+        function initializeCharts() {
+            // Progress Chart
+            const progressCtx = document.getElementById('progressChart').getContext('2d');
+            progressChart = new Chart(progressCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Progress %',
+                        data: [],
+                        borderColor: 'rgb(59, 130, 246)',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+
+            // Performance Chart
+            const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+            performanceChart = new Chart(performanceCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'CPU %',
+                        data: [],
+                        borderColor: 'rgb(34, 197, 94)',
+                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                        tension: 0.4
+                    }, {
+                        label: 'Memory %',
+                        data: [],
+                        borderColor: 'rgb(168, 85, 247)',
+                        backgroundColor: 'rgba(168, 85, 247, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        // Update progress chart
+        function updateProgressChart(progress) {
+            const now = new Date().toLocaleTimeString();
+            progressChart.data.labels.push(now);
+            progressChart.data.datasets[0].data.push(progress);
+            
+            // Keep only last 20 data points
+            if (progressChart.data.labels.length > 20) {
+                progressChart.data.labels.shift();
+                progressChart.data.datasets[0].data.shift();
+            }
+            
+            progressChart.update();
+        }
+
+        // Update performance chart
+        function updatePerformanceChart(cpu, memory) {
+            const now = new Date().toLocaleTimeString();
+            performanceChart.data.labels.push(now);
+            performanceChart.data.datasets[0].data.push(cpu);
+            performanceChart.data.datasets[1].data.push(memory);
+            
+            // Keep only last 20 data points
+            if (performanceChart.data.labels.length > 20) {
+                performanceChart.data.labels.shift();
+                performanceChart.data.datasets[0].data.shift();
+                performanceChart.data.datasets[1].data.shift();
+            }
+            
+            performanceChart.update();
+        }
+
+        // Add log entry
+        function addLogEntry(message, type = 'info') {
+            const log = document.getElementById('migrationLog');
+            const timestamp = new Date().toLocaleTimeString();
+            const color = type === 'error' ? 'text-red-400' : type === 'warning' ? 'text-yellow-400' : 'text-green-400';
+            
+            const logEntry = document.createElement('div');
+            logEntry.className = `mb-1 ${color}`;
+            logEntry.innerHTML = `[${timestamp}] ${message}`;
+            
+            log.appendChild(logEntry);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        // Start migration
+        async function startMigration() {
+            if (isMigrationRunning) return;
+            
+            const sourceDb = document.getElementById('sourceDb').value;
+            const targetDb = document.getElementById('targetDb').value;
+            const strategy = document.getElementById('strategy').value;
+            
+            try {
+                const response = await fetch('/api/v1/demo/migrations/start', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        source_config: { type: sourceDb, host: 'localhost' },
+                        target_config: { type: targetDb, host: 'localhost' },
+                        strategy: strategy
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    migrationId = result.migration_id;
+                    isMigrationRunning = true;
+                    
+                    document.getElementById('startMigration').disabled = true;
+                    document.getElementById('stopMigration').disabled = false;
+                    
+                    addLogEntry(`Migration started with ID: ${migrationId}`, 'info');
+                    
+                    // Start WebSocket connection for real-time updates
+                    connectWebSocket();
+                } else {
+                    addLogEntry(`Failed to start migration: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addLogEntry(`Error starting migration: ${error.message}`, 'error');
+            }
+        }
+
+        // Stop migration
+        async function stopMigration() {
+            if (!isMigrationRunning || !migrationId) return;
+            
+            try {
+                const response = await fetch(`/api/v1/demo/migrations/${migrationId}/stop`, {
+                    method: 'POST'
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    isMigrationRunning = false;
+                    migrationId = null;
+                    
+                    document.getElementById('startMigration').disabled = false;
+                    document.getElementById('stopMigration').disabled = true;
+                    
+                    addLogEntry('Migration stopped', 'warning');
+                    
+                    // Close WebSocket connection
+                    if (websocket) {
+                        websocket.close();
+                        websocket = null;
+                    }
+                } else {
+                    addLogEntry(`Failed to stop migration: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addLogEntry(`Error stopping migration: ${error.message}`, 'error');
+            }
+        }
+
+        // Reset demo
+        async function resetDemo() {
+            try {
+                const response = await fetch('/api/v1/demo/initialize', {
+                    method: 'POST'
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    addLogEntry('Demo reset successfully', 'info');
+                    location.reload();
+                } else {
+                    addLogEntry(`Failed to reset demo: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addLogEntry(`Error resetting demo: ${error.message}`, 'error');
+            }
+        }
+
+        // Connect WebSocket for real-time updates
+        function connectWebSocket() {
+            if (websocket) return;
+            
+            websocket = new WebSocket(`ws://localhost:8000/ws/real-time`);
+            
+            websocket.onopen = function() {
+                addLogEntry('Real-time connection established', 'info');
+            };
+            
+            websocket.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                updateRealTimeData(data);
+            };
+            
+            websocket.onclose = function() {
+                addLogEntry('Real-time connection closed', 'warning');
+                websocket = null;
+            };
+            
+            websocket.onerror = function(error) {
+                addLogEntry(`WebSocket error: ${error}`, 'error');
+            };
+        }
+
+        // Update real-time data
+        function updateRealTimeData(data) {
+            // Update weather data
+            if (data.weather) {
+                const weatherDiv = document.getElementById('weatherData');
+                weatherDiv.innerHTML = `
+                    <p><strong>${data.weather.city}</strong></p>
+                    <p>${data.weather.temperature}°C</p>
+                    <p>${data.weather.description}</p>
+                    <p>Humidity: ${data.weather.humidity}%</p>
+                `;
+            }
+            
+            // Update crypto data
+            if (data.crypto) {
+                const cryptoDiv = document.getElementById('cryptoData');
+                cryptoDiv.innerHTML = `
+                    <p><strong>Bitcoin:</strong> $${data.crypto.bitcoin.usd.toFixed(2)}</p>
+                    <p><strong>Ethereum:</strong> $${data.crypto.ethereum.usd.toFixed(2)}</p>
+                    <p><strong>Cardano:</strong> $${data.crypto.cardano.usd.toFixed(2)}</p>
+                `;
+            }
+            
+            // Update news data
+            if (data.news) {
+                const newsDiv = document.getElementById('newsData');
+                newsDiv.innerHTML = data.news.map(article => 
+                    `<p class="mb-2"><a href="${article.url}" target="_blank" class="text-blue-400 hover:underline">${article.title}</a></p>`
+                ).join('');
+            }
+        }
+
+        // Update migration status
+        async function updateMigrationStatus() {
+            if (!migrationId) return;
+            
+            try {
+                const response = await fetch(`/api/v1/demo/migrations/${migrationId}/status`);
+                const status = await response.json();
+                
+                // Update UI
+                document.getElementById('progressPercent').textContent = `${status.progress.toFixed(1)}%`;
+                document.getElementById('progressBar').style.width = `${status.progress}%`;
+                document.getElementById('recordsPerSecond').textContent = status.metrics.records_per_second.toFixed(1);
+                document.getElementById('cpuUsage').textContent = `${status.metrics.cpu_usage.toFixed(1)}%`;
+                document.getElementById('memoryUsage').textContent = `${status.metrics.memory_usage.toFixed(1)}%`;
+                
+                // Update charts
+                updateProgressChart(status.progress);
+                updatePerformanceChart(status.metrics.cpu_usage, status.metrics.memory_usage);
+                
+                // Check if migration completed
+                if (status.status === 'completed' || status.status === 'failed') {
+                    isMigrationRunning = false;
+                    document.getElementById('startMigration').disabled = false;
+                    document.getElementById('stopMigration').disabled = true;
+                    
+                    if (status.status === 'completed') {
+                        addLogEntry('Migration completed successfully', 'info');
+                    } else {
+                        addLogEntry('Migration failed', 'error');
+                    }
+                }
+            } catch (error) {
+                addLogEntry(`Error updating status: ${error.message}`, 'error');
+            }
+        }
+
+        // Update database stats
+        async function updateDatabaseStats() {
+            try {
+                const response = await fetch('/api/v1/demo/database/stats');
+                const stats = await response.json();
+                
+                if (stats.source_database) {
+                    document.getElementById('sourceUsers').textContent = stats.source_database.users;
+                    document.getElementById('sourceOrders').textContent = stats.source_database.orders;
+                    document.getElementById('sourceProducts').textContent = stats.source_database.products;
+                    document.getElementById('sourceTotal').textContent = stats.source_database.total;
+                }
+                
+                if (stats.target_database) {
+                    document.getElementById('targetUsers').textContent = stats.target_database.users;
+                    document.getElementById('targetOrders').textContent = stats.target_database.orders;
+                    document.getElementById('targetProducts').textContent = stats.target_database.products;
+                    document.getElementById('targetTotal').textContent = stats.target_database.total;
+                }
+            } catch (error) {
+                addLogEntry(`Error updating database stats: ${error.message}`, 'error');
+            }
+        }
+
+        // Event listeners
+        document.getElementById('startMigration').addEventListener('click', startMigration);
+        document.getElementById('stopMigration').addEventListener('click', stopMigration);
+        document.getElementById('resetDemo').addEventListener('click', resetDemo);
+        document.getElementById('refreshBtn').addEventListener('click', () => {
+            updateDatabaseStats();
+            updateMigrationStatus();
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCharts();
+            updateDatabaseStats();
+            
+            // Connect WebSocket for real-time data
+            connectWebSocket();
+            
+            // Update migration status every 2 seconds
+            setInterval(updateMigrationStatus, 2000);
+            
+            // Update database stats every 5 seconds
+            setInterval(updateDatabaseStats, 5000);
+            
+            addLogEntry('Demo platform initialized', 'info');
+        });
+    </script>
+</body>
+</html>

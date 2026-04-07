@@ -1,0 +1,28 @@
+# ZDIMP Demo Requirements
+# Cost-effective alternatives to AWS for real-time migration demonstration
+
+# Core Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+websockets==12.0
+
+# Database
+sqlite3  # Built-in with Python
+pandas==2.1.4
+
+# Data Generation
+faker==20.1.0
+
+# System Monitoring
+psutil==5.9.6
+
+# HTTP Client
+aiohttp==3.9.1
+requests==2.31.0
+
+# Data Processing
+numpy==1.24.4
+
+# Optional: For enhanced features
+# redis==5.0.1  # For caching (optional)
+# celery==5.3.4  # For background tasks (optional)

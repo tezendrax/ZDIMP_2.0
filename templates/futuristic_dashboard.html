@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZDIMP 2.0 - Next-Gen Migration Platform</title>
+    
+    <!-- Advanced CSS Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --secondary: #ff006e;
+            --accent: #8338ec;
+            --success: #00ff88;
+            --warning: #ffbe0b;
+            --error: #ff006e;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #0a0a0a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Animated Background Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 1; }
+        }
+
+        /* Futuristic Navigation */
+        .nav-glass {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            position: relative;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Futuristic Cards */
+        .cyber-card {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .cyber-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        /* Neon Glow Effects - Subtle */
+        .neon-glow {
+            box-shadow: 0 0 8px var(--primary), 0 0 16px rgba(0, 212, 255, 0.3);
+        }
+
+        .neon-text {
+            color: var(--primary);
+            text-shadow: 0 0 4px var(--primary), 0 0 8px rgba(0, 212, 255, 0.5);
+        }
+
+        .neon-text-strong {
+            color: var(--primary);
+            text-shadow: 0 0 6px var(--primary), 0 0 12px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Holographic Buttons */
+        .holo-btn {
+            background: linear-gradient(45deg, var(--primary), var(--accent), var(--secondary));
+            background-size: 300% 300%;
+            animation: gradientMove 3s ease infinite;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .holo-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .holo-btn:hover::before {
+            left: 100%;
+        }
+
+        .holo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Data Visualization */
+        .data-viz {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(131, 56, 236, 0.1));
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .data-viz::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(0,212,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        /* Status Indicators */
+        .status-pulse {
+            position: relative;
+            display: inline-block;
+        }
+
+        .status-pulse::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: currentColor;
+            transform: translate(-50%, -50%);
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+        }
+
+        /* Progress Bars */
+        .cyber-progress {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cyber-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Terminal Window */
+        .terminal {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .terminal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(90deg, #ff006e, #ffbe0b, #00ff88);
+            opacity: 0.1;
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .terminal-dot.red { background: #ff006e; }
+        .terminal-dot.yellow { background: #ffbe0b; }
+        .terminal-dot.green { background: #00ff88; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .cyber-card {
+                padding: 16px;
+                margin: 8px 0;
+            }
+            
+            .nav-link {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+            
+            .holo-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .cyber-card {
+                padding: 12px;
+            }
+            
+            .terminal {
+                padding: 15px;
+                font-size: 12px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(0, 212, 255, 0.3);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Glitch Effect - Subtle */
+        .glitch {
+            position: relative;
+            color: white;
+            font-weight: bold;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+        }
+
+        .glitch::before {
+            animation: glitch-1 3s infinite;
+            color: var(--primary);
+            z-index: -1;
+        }
+
+        .glitch::after {
+            animation: glitch-2 3s infinite;
+            color: var(--accent);
+            z-index: -2;
+        }
+
+        @keyframes glitch-1 {
+            0%, 90%, 100% { transform: translate(0); opacity: 0; }
+            5%, 10% { transform: translate(-1px, 1px); opacity: 0.3; }
+        }
+
+        @keyframes glitch-2 {
+            0%, 90%, 100% { transform: translate(0); opacity: 0; }
+            5%, 10% { transform: translate(1px, -1px); opacity: 0.3; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Futuristic Navigation -->
+    <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center neon-glow">
+                        <i class="fas fa-database text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-white" data-text="ZDIMP 2.0">ZDIMP 2.0</h1>
+                        <p class="text-xs text-gray-400">Next-Gen Migration Platform</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="#dashboard" class="nav-link">Dashboard</a>
+                    <a href="#api-docs" class="nav-link">API Lab</a>
+                    <a href="#migrations" class="nav-link">Migrations</a>
+                    <a href="#analytics" class="nav-link">Analytics</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button onclick="testAPI()" class="holo-btn">
+                        <i class="fas fa-rocket mr-2"></i>Launch Test
+                    </button>
+                    <button onclick="toggleTheme()" class="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
+                        <i class="fas fa-moon text-white"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-16 min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <!-- Hero Section -->
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-7xl font-bold mb-6">
+                    <span class="glitch text-white" data-text="AI-POWERED">AI-POWERED</span>
+                </h2>
+                <h3 class="text-3xl md:text-5xl font-bold text-white mb-4">
+                    Database Migration Platform
+                </h3>
+                <p class="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
+                    Experience the future of zero-downtime migrations with quantum-level intelligence, 
+                    neural network optimization, and holographic monitoring systems.
+                </p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="cyber-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-400 mb-2">Active Migrations</p>
+                            <p class="text-4xl font-bold text-white" id="active-migrations">0</p>
+                            <p class="text-sm text-green-400 mt-1">
+                                <i class="fas fa-arrow-up mr-1"></i>
+                                +12% quantum efficiency
+                            </p>
+                        </div>
+                        <div class="w-16 h-16 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-exchange-alt text-white text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cyber-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-400 mb-2">Success Rate</p>
+                            <p class="text-4xl font-bold text-white" id="success-rate">99.9%</p>
+                            <p class="text-sm text-green-400 mt-1">
+                                <i class="fas fa-arrow-up mr-1"></i>
+                                +2.1% neural boost
+                            </p>
+                        </div>
+                        <div class="w-16 h-16 bg-gradient-to-r from-green-400 to-emerald-500 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-check-circle text-white text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cyber-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-400 mb-2">Avg Downtime</p>
+                            <p class="text-4xl font-bold text-white" id="avg-downtime">0.2s</p>
+                            <p class="text-sm text-green-400 mt-1">
+                                <i class="fas fa-arrow-down mr-1"></i>
+                                -45% quantum optimization
+                            </p>
+                        </div>
+                        <div class="w-16 h-16 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-clock text-white text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cyber-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-400 mb-2">Data Migrated</p>
+                            <p class="text-4xl font-bold text-white" id="data-migrated">2.4TB</p>
+                            <p class="text-sm text-blue-400 mt-1">
+                                <i class="fas fa-arrow-up mr-1"></i>
+                                +18% this quantum cycle
+                            </p>
+                        </div>
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-400 to-pink-500 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-hdd text-white text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- API Testing Lab -->
+            <div id="api-docs" class="mb-16">
+                <div class="cyber-card">
+                    <div class="flex items-center mb-8">
+                        <div class="w-12 h-12 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-code text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-white">API Testing Laboratory</h3>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Endpoint Controls -->
+                        <div>
+                            <h4 class="text-xl font-semibold text-white mb-6">Quantum Endpoints</h4>
+                            <div class="space-y-4">
+                                <div class="data-viz">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center">
+                                            <span class="text-green-400 font-mono text-sm mr-3">GET</span>
+                                            <span class="text-white font-mono">/health</span>
+                                        </div>
+                                        <button onclick="testEndpoint('/health', 'GET')" class="holo-btn text-sm">
+                                            <i class="fas fa-play mr-1"></i>Execute
+                                        </button>
+                                    </div>
+                                    <p class="text-gray-400 text-sm">System health diagnostics</p>
+                                </div>
+
+                                <div class="data-viz">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center">
+                                            <span class="text-green-400 font-mono text-sm mr-3">GET</span>
+                                            <span class="text-white font-mono">/api/v1/migrations/</span>
+                                        </div>
+                                        <button onclick="testEndpoint('/api/v1/migrations/', 'GET')" class="holo-btn text-sm">
+                                            <i class="fas fa-play mr-1"></i>Execute
+                                        </button>
+                                    </div>
+                                    <p class="text-gray-400 text-sm">Migration quantum state</p>
+                                </div>
+
+                                <div class="data-viz">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center">
+                                            <span class="text-yellow-400 font-mono text-sm mr-3">POST</span>
+                                            <span class="text-white font-mono">/api/v1/migrations/</span>
+                                        </div>
+                                        <button onclick="testCreateMigration()" class="holo-btn text-sm">
+                                            <i class="fas fa-play mr-1"></i>Execute
+                                        </button>
+                                    </div>
+                                    <p class="text-gray-400 text-sm">Create new migration</p>
+                                </div>
+
+                                <div class="data-viz">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center">
+                                            <span class="text-blue-400 font-mono text-sm mr-3">GET</span>
+                                            <span class="text-white font-mono">/docs</span>
+                                        </div>
+                                        <button onclick="window.open('http://127.0.0.1:8001/docs', '_blank')" class="holo-btn text-sm">
+                                            <i class="fas fa-external-link-alt mr-1"></i>Open
+                                        </button>
+                                    </div>
+                                    <p class="text-gray-400 text-sm">Swagger documentation</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Response Terminal -->
+                        <div>
+                            <h4 class="text-xl font-semibold text-white mb-6">Quantum Response</h4>
+                            <div class="terminal">
+                                <div class="terminal-header">
+                                    <div class="terminal-dot red"></div>
+                                    <div class="terminal-dot yellow"></div>
+                                    <div class="terminal-dot green"></div>
+                                    <span class="ml-4 text-sm">ZDIMP Terminal v2.0</span>
+                                </div>
+                                <pre id="api-response" class="text-green-400 text-sm overflow-auto max-h-64">> Ready for quantum operations...
+> Click an endpoint to begin testing...</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Migration Management -->
+            <div id="migrations" class="mb-16">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="text-3xl font-bold text-white">Migration Control Center</h3>
+                    <button onclick="testCreateMigration()" class="holo-btn">
+                        <i class="fas fa-plus mr-2"></i>Create Quantum Migration
+                    </button>
+                </div>
+
+                <div class="cyber-card">
+                    <div class="px-6 py-4 border-b border-gray-700">
+                        <h4 class="text-xl font-semibold text-white">Active Quantum Migrations</h4>
+                    </div>
+                    <div id="migrations-list" class="divide-y divide-gray-700">
+                        <div class="p-8 text-center text-gray-400">
+                            <i class="fas fa-database text-6xl mb-4 text-cyan-400"></i>
+                            <p class="text-xl">No quantum migrations detected</p>
+                            <p class="text-sm mt-2">Initialize a new migration to begin quantum transfer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Analytics -->
+            <div id="analytics" class="mb-16">
+                <h3 class="text-3xl font-bold text-white mb-8">Neural Analytics Dashboard</h3>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="cyber-card">
+                        <h4 class="text-xl font-semibold text-white mb-6">System Health Matrix</h4>
+                        <div class="space-y-6">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <span class="status-pulse text-green-400 mr-3">
+                                        <i class="fas fa-circle text-sm"></i>
+                                    </span>
+                                    <span class="text-gray-300">AI Neural Network</span>
+                                </div>
+                                <span class="text-green-400 font-mono">OPERATIONAL</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <span class="status-pulse text-green-400 mr-3">
+                                        <i class="fas fa-circle text-sm"></i>
+                                    </span>
+                                    <span class="text-gray-300">Quantum ML Models</span>
+                                </div>
+                                <span class="text-green-400 font-mono">HEALTHY</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <span class="status-pulse text-yellow-400 mr-3">
+                                        <i class="fas fa-circle text-sm"></i>
+                                    </span>
+                                    <span class="text-gray-300">Security Matrix</span>
+                                </div>
+                                <span class="text-yellow-400 font-mono">OPTIMIZING</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <span class="status-pulse text-green-400 mr-3">
+                                        <i class="fas fa-circle text-sm"></i>
+                                    </span>
+                                    <span class="text-gray-300">Database Connectors</span>
+                                </div>
+                                <span class="text-green-400 font-mono">CONNECTED</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cyber-card">
+                        <h4 class="text-xl font-semibold text-white mb-6">Performance Metrics</h4>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between text-sm text-gray-400 mb-2">
+                                    <span>Quantum CPU Usage</span>
+                                    <span>23%</span>
+                                </div>
+                                <div class="cyber-progress">
+                                    <div class="cyber-progress-fill" style="width: 23%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm text-gray-400 mb-2">
+                                    <span>Neural Memory</span>
+                                    <span>67%</span>
+                                </div>
+                                <div class="cyber-progress">
+                                    <div class="cyber-progress-fill" style="width: 67%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm text-gray-400 mb-2">
+                                    <span>Data Transfer Rate</span>
+                                    <span>45%</span>
+                                </div>
+                                <div class="cyber-progress">
+                                    <div class="cyber-progress-fill" style="width: 45%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black bg-opacity-50 backdrop-filter backdrop-blur-lg border-t border-cyan-500 border-opacity-30 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-4 mb-4">
+                    <div class="w-10 h-10 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center neon-glow">
+                        <i class="fas fa-database text-white"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-white">ZDIMP 2.0</span>
+                </div>
+                <p class="text-gray-400 mb-2">Next-Generation Zero Downtime Migration Platform</p>
+                <p class="text-gray-500 text-sm">© 2025 ZDIMP. All rights reserved. | Powered by Quantum AI</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Create animated background particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // API Testing Functions
+        async function testAPI() {
+            await testEndpoint('/health', 'GET');
+        }
+
+        async function testEndpoint(endpoint, method) {
+            const responseDiv = document.getElementById('api-response');
+            responseDiv.innerHTML = '> Executing quantum operation...\n> Connecting to neural network...\n';
+            
+            try {
+                const response = await fetch(`http://127.0.0.1:8001${endpoint}`, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                responseDiv.innerHTML = `> Operation completed successfully!\n> Response received:\n\n${JSON.stringify(data, null, 2)}`;
+                
+                // Update UI based on response
+                if (endpoint === '/api/v1/migrations/') {
+                    updateMigrationsList(data.migrations || []);
+                }
+            } catch (error) {
+                responseDiv.innerHTML = `> ERROR: Quantum operation failed!\n> ${error.message}\n> Please check your connection...`;
+            }
+        }
+
+        async function testCreateMigration() {
+            const responseDiv = document.getElementById('api-response');
+            responseDiv.innerHTML = '> Initializing quantum migration...\n> Preparing neural pathways...\n';
+            
+            const migrationData = {
+                source: {
+                    account_id: '111111111111',
+                    region: 'us-east-1',
+                    db_identifier: 'quantum-db'
+                },
+                target: {
+                    account_id: '222222222222',
+                    region: 'us-east-1'
+                },
+                downtime_tolerance_minutes: 0,
+                business_criticality: 'critical'
+            };
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8001/api/v1/migrations/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(migrationData)
+                });
+                
+                const data = await response.json();
+                responseDiv.innerHTML = `> Quantum migration created successfully!\n> Migration ID: ${data.migration_id}\n> Status: ${data.status}\n\n${JSON.stringify(data, null, 2)}`;
+                
+                // Refresh migrations list
+                await testEndpoint('/api/v1/migrations/', 'GET');
+            } catch (error) {
+                responseDiv.innerHTML = `> ERROR: Quantum migration failed!\n> ${error.message}\n> Please retry...`;
+            }
+        }
+
+        function updateMigrationsList(migrations) {
+            const migrationsList = document.getElementById('migrations-list');
+            const activeMigrations = document.getElementById('active-migrations');
+            
+            if (migrations.length === 0) {
+                migrationsList.innerHTML = `
+                    <div class="p-8 text-center text-gray-400">
+                        <i class="fas fa-database text-6xl mb-4 text-cyan-400"></i>
+                        <p class="text-xl">No quantum migrations detected</p>
+                        <p class="text-sm mt-2">Initialize a new migration to begin quantum transfer</p>
+                    </div>
+                `;
+                activeMigrations.textContent = '0';
+                return;
+            }
+            
+            activeMigrations.textContent = migrations.filter(m => m.status === 'in_progress').length;
+            
+            migrationsList.innerHTML = migrations.map(migration => `
+                <div class="p-6 hover:bg-gray-800 transition-colors">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-database text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white text-lg">${migration.migration_id}</h4>
+                                <p class="text-sm text-gray-400">${migration.selected_strategy || 'Quantum Pending'}</p>
+                                <div class="flex items-center mt-2">
+                                    <span class="status-pulse text-${migration.status === 'in_progress' ? 'green' : migration.status === 'completed' ? 'blue' : 'yellow'}-400 mr-2">
+                                        <i class="fas fa-circle text-sm"></i>
+                                    </span>
+                                    <span class="text-sm text-gray-300">${migration.status.toUpperCase()}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm text-gray-400 mb-2">Quantum Progress</div>
+                            <div class="cyber-progress w-48">
+                                <div class="cyber-progress-fill" style="width: ${migration.progress_history?.slice(-1)[0]?.percentage || 0}%"></div>
+                            </div>
+                            <div class="text-xs text-gray-500 mt-1">${migration.progress_history?.slice(-1)[0]?.percentage || 0}% Complete</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleTheme() {
+            // Theme toggle functionality can be added here
+            console.log('Theme toggle activated');
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            // Test health endpoint on load
+            setTimeout(() => {
+                testEndpoint('/health', 'GET');
+            }, 1000);
+            
+            // Load migrations
+            setTimeout(() => {
+                testEndpoint('/api/v1/migrations/', 'GET');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

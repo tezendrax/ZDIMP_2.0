@@ -1,0 +1,139 @@
+{
+  "timestamp": "2025-09-12T04:25:32.837908",
+  "categories": {
+    "unit": {
+      "category": "unit",
+      "tests": [
+        {
+          "test_file": "test_ai_orchestrator.py",
+          "success": false,
+          "duration_seconds": 10.070236444473267,
+          "stdout": "",
+          "stderr": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --cov=core --cov-report=term-missing --cov-report=html:test_reports/coverage_html --cov-report=json:test_reports/coverage.json --json-report --json-report-file=c:\\Users\\Admin\\Desktop\\ZDIMP\\test_reports\\pytest_test_ai_orchestrator.json\n  inifile: None\n  rootdir: c:\\Users\\Admin\\Desktop\\ZDIMP\n\n",
+          "return_code": 4,
+          "json_report_path": null
+        },
+        {
+          "test_file": "test_ml_models.py",
+          "success": false,
+          "duration_seconds": 4.196922302246094,
+          "stdout": "",
+          "stderr": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --cov=core --cov-report=term-missing --cov-report=html:test_reports/coverage_html --cov-report=json:test_reports/coverage.json --json-report --json-report-file=c:\\Users\\Admin\\Desktop\\ZDIMP\\test_reports\\pytest_test_ml_models.json\n  inifile: None\n  rootdir: c:\\Users\\Admin\\Desktop\\ZDIMP\n\n",
+          "return_code": 4,
+          "json_report_path": null
+        }
+      ],
+      "summary": {
+        "total_test_files": 2,
+        "successful_files": 0,
+        "failed_files": 2,
+        "success_rate": 0.0,
+        "total_duration_seconds": 14.26715874671936,
+        "average_duration_per_file": 7.13357937335968
+      }
+    },
+    "integration": {
+      "category": "integration",
+      "tests": [
+        {
+          "test_file": "test_integration.py",
+          "success": false,
+          "duration_seconds": 4.232461214065552,
+          "stdout": "",
+          "stderr": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --cov=core --cov-report=term-missing --cov-report=html:test_reports/coverage_html --cov-report=json:test_reports/coverage.json --json-report --json-report-file=c:\\Users\\Admin\\Desktop\\ZDIMP\\test_reports\\pytest_test_integration.json\n  inifile: None\n  rootdir: c:\\Users\\Admin\\Desktop\\ZDIMP\n\n",
+          "return_code": 4,
+          "json_report_path": null
+        }
+      ],
+      "summary": {
+        "total_test_files": 1,
+        "successful_files": 0,
+        "failed_files": 1,
+        "success_rate": 0.0,
+        "total_duration_seconds": 4.232461214065552,
+        "average_duration_per_file": 4.232461214065552
+      }
+    },
+    "performance": {
+      "category": "performance",
+      "tests": [
+        {
+          "test_file": "test_performance.py",
+          "success": false,
+          "duration_seconds": 4.360783100128174,
+          "stdout": "",
+          "stderr": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --cov=core --cov-report=term-missing --cov-report=html:test_reports/coverage_html --cov-report=json:test_reports/coverage.json --json-report --json-report-file=c:\\Users\\Admin\\Desktop\\ZDIMP\\test_reports\\pytest_test_performance.json --benchmark-json=test_reports/benchmark.json\n  inifile: None\n  rootdir: c:\\Users\\Admin\\Desktop\\ZDIMP\n\n",
+          "return_code": 4,
+          "json_report_path": null
+        }
+      ],
+      "summary": {
+        "total_test_files": 1,
+        "successful_files": 0,
+        "failed_files": 1,
+        "success_rate": 0.0,
+        "total_duration_seconds": 4.360783100128174,
+        "average_duration_per_file": 4.360783100128174
+      }
+    },
+    "security": {
+      "category": "security",
+      "tests": [
+        {
+          "test_file": "test_security.py",
+          "success": false,
+          "duration_seconds": 4.4913108348846436,
+          "stdout": "",
+          "stderr": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --cov=core --cov-report=term-missing --cov-report=html:test_reports/coverage_html --cov-report=json:test_reports/coverage.json --json-report --json-report-file=c:\\Users\\Admin\\Desktop\\ZDIMP\\test_reports\\pytest_test_security.json\n  inifile: None\n  rootdir: c:\\Users\\Admin\\Desktop\\ZDIMP\n\n",
+          "return_code": 4,
+          "json_report_path": null
+        }
+      ],
+      "summary": {
+        "total_test_files": 1,
+        "successful_files": 0,
+        "failed_files": 1,
+        "success_rate": 0.0,
+        "total_duration_seconds": 4.4913108348846436,
+        "average_duration_per_file": 4.4913108348846436
+      }
+    },
+    "chaos": {
+      "category": "chaos",
+      "tests": [
+        {
+          "test_file": "test_chaos_engineering.py",
+          "success": false,
+          "duration_seconds": 4.528928995132446,
+          "stdout": "",
+          "stderr": "ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]\n__main__.py: error: unrecognized arguments: --cov=core --cov-report=term-missing --cov-report=html:test_reports/coverage_html --cov-report=json:test_reports/coverage.json --json-report --json-report-file=c:\\Users\\Admin\\Desktop\\ZDIMP\\test_reports\\pytest_test_chaos_engineering.json\n  inifile: None\n  rootdir: c:\\Users\\Admin\\Desktop\\ZDIMP\n\n",
+          "return_code": 4,
+          "json_report_path": null
+        }
+      ],
+      "summary": {
+        "total_test_files": 1,
+        "successful_files": 0,
+        "failed_files": 1,
+        "success_rate": 0.0,
+        "total_duration_seconds": 4.528928995132446,
+        "average_duration_per_file": 4.528928995132446
+      }
+    }
+  },
+  "overall_summary": {
+    "total_categories": 5,
+    "successful_categories": 0,
+    "total_test_files": 6,
+    "successful_test_files": 0,
+    "overall_success_rate": 0.0,
+    "total_duration_seconds": 31.89823603630066,
+    "categories_summary": {
+      "unit": 0.0,
+      "integration": 0.0,
+      "performance": 0.0,
+      "security": 0.0,
+      "chaos": 0.0
+    }
+  }
+}

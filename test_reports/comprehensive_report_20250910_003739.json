@@ -1,0 +1,139 @@
+{
+  "timestamp": "2025-09-09T19:07:02.311376",
+  "categories": {
+    "unit": {
+      "category": "unit",
+      "tests": [
+        {
+          "test_file": "test_ai_orchestrator.py",
+          "success": false,
+          "duration_seconds": 12.450483560562134,
+          "stdout": "",
+          "stderr": "ImportError while loading conftest 'c:\\Users\\Admin\\Desktop\\ZDIMP\\tests\\conftest.py'.\ntests\\conftest.py:435: in <module>\n    class TestUtils:\ntests\\conftest.py:471: in TestUtils\n    ) -> List[Dict[str, Any]]:\n         ^^^^\nE   NameError: name 'List' is not defined\n",
+          "return_code": 4,
+          "json_report_path": null
+        },
+        {
+          "test_file": "test_ml_models.py",
+          "success": false,
+          "duration_seconds": 5.213974237442017,
+          "stdout": "",
+          "stderr": "ImportError while loading conftest 'c:\\Users\\Admin\\Desktop\\ZDIMP\\tests\\conftest.py'.\ntests\\conftest.py:435: in <module>\n    class TestUtils:\ntests\\conftest.py:471: in TestUtils\n    ) -> List[Dict[str, Any]]:\n         ^^^^\nE   NameError: name 'List' is not defined\n",
+          "return_code": 4,
+          "json_report_path": null
+        }
+      ],
+      "summary": {
+        "total_test_files": 2,
+        "successful_files": 0,
+        "failed_files": 2,
+        "success_rate": 0.0,
+        "total_duration_seconds": 17.66445779800415,
+        "average_duration_per_file": 8.832228899002075
+      }
+    },
+    "integration": {
+      "category": "integration",
+      "tests": [
+        {
+          "test_file": "test_integration.py",
+          "success": false,
+          "duration_seconds": 5.209421634674072,
+          "stdout": "",
+          "stderr": "ImportError while loading conftest 'c:\\Users\\Admin\\Desktop\\ZDIMP\\tests\\conftest.py'.\ntests\\conftest.py:435: in <module>\n    class TestUtils:\ntests\\conftest.py:471: in TestUtils\n    ) -> List[Dict[str, Any]]:\n         ^^^^\nE   NameError: name 'List' is not defined\n",
+          "return_code": 4,
+          "json_report_path": null
+        }
+      ],
+      "summary": {
+        "total_test_files": 1,
+        "successful_files": 0,
+        "failed_files": 1,
+        "success_rate": 0.0,
+        "total_duration_seconds": 5.209421634674072,
+        "average_duration_per_file": 5.209421634674072
+      }
+    },
+    "performance": {
+      "category": "performance",
+      "tests": [
+        {
+          "test_file": "test_performance.py",
+          "success": false,
+          "duration_seconds": 4.961164951324463,
+          "stdout": "",
+          "stderr": "ImportError while loading conftest 'c:\\Users\\Admin\\Desktop\\ZDIMP\\tests\\conftest.py'.\ntests\\conftest.py:435: in <module>\n    class TestUtils:\ntests\\conftest.py:471: in TestUtils\n    ) -> List[Dict[str, Any]]:\n         ^^^^\nE   NameError: name 'List' is not defined\n",
+          "return_code": 4,
+          "json_report_path": null
+        }
+      ],
+      "summary": {
+        "total_test_files": 1,
+        "successful_files": 0,
+        "failed_files": 1,
+        "success_rate": 0.0,
+        "total_duration_seconds": 4.961164951324463,
+        "average_duration_per_file": 4.961164951324463
+      }
+    },
+    "security": {
+      "category": "security",
+      "tests": [
+        {
+          "test_file": "test_security.py",
+          "success": false,
+          "duration_seconds": 4.761442422866821,
+          "stdout": "",
+          "stderr": "ImportError while loading conftest 'c:\\Users\\Admin\\Desktop\\ZDIMP\\tests\\conftest.py'.\ntests\\conftest.py:435: in <module>\n    class TestUtils:\ntests\\conftest.py:471: in TestUtils\n    ) -> List[Dict[str, Any]]:\n         ^^^^\nE   NameError: name 'List' is not defined\n",
+          "return_code": 4,
+          "json_report_path": null
+        }
+      ],
+      "summary": {
+        "total_test_files": 1,
+        "successful_files": 0,
+        "failed_files": 1,
+        "success_rate": 0.0,
+        "total_duration_seconds": 4.761442422866821,
+        "average_duration_per_file": 4.761442422866821
+      }
+    },
+    "chaos": {
+      "category": "chaos",
+      "tests": [
+        {
+          "test_file": "test_chaos_engineering.py",
+          "success": false,
+          "duration_seconds": 5.033484697341919,
+          "stdout": "",
+          "stderr": "ImportError while loading conftest 'c:\\Users\\Admin\\Desktop\\ZDIMP\\tests\\conftest.py'.\ntests\\conftest.py:435: in <module>\n    class TestUtils:\ntests\\conftest.py:471: in TestUtils\n    ) -> List[Dict[str, Any]]:\n         ^^^^\nE   NameError: name 'List' is not defined\n",
+          "return_code": 4,
+          "json_report_path": null
+        }
+      ],
+      "summary": {
+        "total_test_files": 1,
+        "successful_files": 0,
+        "failed_files": 1,
+        "success_rate": 0.0,
+        "total_duration_seconds": 5.033484697341919,
+        "average_duration_per_file": 5.033484697341919
+      }
+    }
+  },
+  "overall_summary": {
+    "total_categories": 5,
+    "successful_categories": 0,
+    "total_test_files": 6,
+    "successful_test_files": 0,
+    "overall_success_rate": 0.0,
+    "total_duration_seconds": 37.64998650550842,
+    "categories_summary": {
+      "unit": 0.0,
+      "integration": 0.0,
+      "performance": 0.0,
+      "security": 0.0,
+      "chaos": 0.0
+    }
+  }
+}

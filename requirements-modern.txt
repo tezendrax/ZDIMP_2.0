@@ -1,0 +1,74 @@
+# ZDIMP Modern Dependencies - Best Practices Approach
+# Core Framework
+fastapi[all]==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Async Database
+sqlalchemy[asyncio]==2.0.23
+asyncpg==0.29.0  # PostgreSQL async driver
+aiomysql==0.2.0  # MySQL async driver
+alembic==1.12.1  # Database migrations
+
+# Redis & Caching
+redis[hiredis]==5.0.1
+aioredis==2.0.1
+
+# AI/ML (Enhanced)
+scikit-learn==1.3.2
+tensorflow==2.15.0
+pandas==2.1.4
+numpy==1.24.4
+joblib==1.3.2
+xgboost==2.0.2  # Better gradient boosting
+lightgbm==4.1.0  # Fast gradient boosting
+
+# AWS Services
+boto3==1.34.0
+aioboto3==12.3.0  # Async AWS SDK
+botocore==1.34.0
+
+# Observability & Monitoring
+structlog==23.2.0
+opentelemetry-api==1.21.0
+opentelemetry-sdk==1.21.0
+opentelemetry-instrumentation-fastapi==0.42b0
+opentelemetry-instrumentation-sqlalchemy==0.42b0
+opentelemetry-instrumentation-redis==0.42b0
+opentelemetry-exporter-jaeger==1.21.0
+prometheus-fastapi-instrumentator==6.1.0
+
+# Security
+cryptography==41.0.8
+passlib[bcrypt]==1.7.4
+python-jose[cryptography]==3.3.0
+python-multipart==0.0.6
+
+# Utilities
+typer==0.9.0  # CLI framework
+rich==13.7.0  # Rich console output
+httpx==0.25.2  # Async HTTP client
+websockets==12.0
+python-dotenv==1.0.0
+
+# Testing (Enhanced)
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+factory-boy==3.3.0  # Test data factories
+httpx==0.25.2  # For testing FastAPI
+pytest-xdist==3.5.0  # Parallel testing
+
+# Development
+black==23.11.0
+isort==5.12.0
+mypy==1.7.1
+ruff==0.1.6  # Fast linter
+pre-commit==3.6.0
+
+# Documentation
+mkdocs==1.5.3
+mkdocs-material==9.4.8
+mkdocstrings[python]==0.24.0

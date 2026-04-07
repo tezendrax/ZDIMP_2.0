@@ -1,0 +1,401 @@
+# ZDIMP 2.0 Production Requirements
+# Complete production-ready dependencies
+
+# Core Framework
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+gunicorn==21.2.0
+
+# Data Validation & Settings
+pydantic==2.11.7
+pydantic-settings==2.10.1
+
+# Database & ORM
+sqlalchemy[asyncio]==2.0.25
+asyncpg==0.29.0          # PostgreSQL async driver
+psycopg2-binary==2.9.9   # PostgreSQL sync driver (fallback)
+alembic==1.13.1          # Database migrations
+
+# Caching & Message Broker
+redis==5.0.1
+aioredis==2.0.1
+
+# Authentication & Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.9
+cryptography==42.0.5
+
+# HTTP Client & Requests
+httpx==0.27.0
+aiohttp==3.9.3
+requests==2.31.0
+
+# Monitoring & Observability
+prometheus-client==0.20.0
+structlog==25.4.0
+python-json-logger==2.0.7
+
+# System Monitoring
+psutil==5.9.8
+
+# Configuration & Environment
+python-dotenv==1.1.1
+pyyaml==6.0.1
+
+# Date/Time Handling
+python-dateutil==2.8.2
+pytz==2024.1
+
+# Data Processing
+pandas==2.2.0
+numpy==1.26.4
+
+# Async Utilities
+asyncio-mqtt==0.16.1
+aiofiles==24.1.0
+
+# Cloud SDKs (optional but recommended for production)
+boto3==1.34.69           # AWS SDK
+google-cloud-storage==2.14.0  # Google Cloud SDK
+azure-storage-blob==12.19.0   # Azure SDK
+
+# Database Migration Tools
+mysql-connector-python==8.3.0
+pymongo==4.6.2          # MongoDB driver
+clickhouse-driver==0.2.6 # ClickHouse driver
+
+# Performance & Production
+gevent==24.2.1          # Async networking
+eventlet==0.35.2        # Concurrent networking
+
+# Image Processing & Media
+Pillow==10.2.0
+
+# Excel/CSV Processing
+openpyxl==3.1.2
+xlsxwriter==3.2.0
+
+# Email Support
+aiosmtplib==3.0.1
+email-validator==2.1.1
+
+# Backup & Compression
+tarfile2==0.1.0
+
+# Network & SSH
+paramiko==3.4.0         # SSH client
+netaddr==1.2.1          # Network address manipulation
+
+# Validation & Serialization
+marshmallow==3.21.1
+jsonschema==4.21.1
+
+# Testing & Development (optional for production)
+pytest==8.0.2
+pytest-asyncio==0.23.5
+pytest-cov==4.0.0
+black==24.2.0
+isort==5.13.2
+mypy==1.8.0
+
+# Development Tools
+pre-commit==3.6.2
+
+# Deployment & Operations
+supervisor==4.2.5       # Process management
+setproctitle==1.3.3     # Process title setting
+
+# Additional Production Libraries
+tenacity==8.2.3         # Retry logic
+cachetools==5.3.3       # Caching utilities
+schedule==1.2.1         # Job scheduling
+click==8.2.1            # CLI tool creation
+
+# Linting & Code Quality
+flake8==7.0.0
+bandit==1.7.7           # Security linting
+safety==3.0.1           # Security vulnerability scanning
+
+# Documentation
+mkdocs==1.5.3
+mkdocs-material==9.5.11
+
+# API Documentation
+sphinx==7.2.6
+sphinx-rtd-theme==2.0.0
+
+# Backup & Archive
+zipfile38==0.0.3
+
+# Environment & Config Management
+environs==11.0.0
+
+# Production WSGI/ASGI Servers
+hypercorn==0.16.0       # Alternative ASGI server
+daphne==4.1.0           # Django Channels ASGI server
+
+# Metrics & Monitoring Integration
+statsd==4.0.1
+datadog==0.49.1         # DataDog integration
+newrelic==9.5.0         # New Relic integration
+
+# Message Queue
+celery==5.3.6           # Distributed task queue
+kombu==5.3.5            # Message transport
+
+# Load Balancing & Proxy
+haproxy-stats==2.2.0
+
+# Container & Orchestration Support
+kubernetes==29.0.0
+docker==7.0.0
+
+# Infrastructure as Code
+terraform-compliance==1.3.39
+checkov==3.2.26         # Infrastructure security scanning
+
+# Configuration Management
+ansible==9.2.0
+
+# Secrets Management
+hvac==2.1.0             # HashiCorp Vault client
+azure-keyvault-secrets==4.8.0
+google-cloud-secret-manager==2.18.2
+
+# Distributed Computing
+dask==2024.2.1
+ray==2.9.3
+
+# Machine Learning (for AI features)
+scikit-learn==1.4.1.post1
+tensorflow==2.15.0
+torch==2.2.1
+transformers==4.38.2
+
+# Natural Language Processing
+spacy==3.7.4
+nltk==3.8.1
+
+# Time Series & Analytics
+influxdb-client==1.41.0
+elasticsearch==8.12.1
+
+# Geographic & Spatial Data
+geoip2==4.7.0
+
+# Internationalization
+babel==2.14.0
+
+# Rich Terminal Output
+rich==13.7.1
+colorama==0.4.6
+
+# Progress Bars & UI
+tqdm==4.66.2
+
+# File Type Detection
+python-magic==0.4.27
+
+# URL Manipulation
+furl==2.1.3
+
+# XML Processing
+lxml==5.1.0
+
+# Protocol Buffers
+protobuf==4.25.3
+
+# GraphQL (optional)
+graphene==3.3
+strawberry-graphql==0.219.2
+
+# WebSocket Support
+websockets==12.0
+
+# Rate Limiting
+slowapi==0.1.9
+limits==3.8.0
+
+# Circuit Breaker Pattern
+circuitbreaker==1.4.0
+
+# Background Tasks
+rq==1.16.1
+arq==0.25.0
+
+# Feature Flags
+unleash-client==5.11.1
+
+# A/B Testing
+split-io==2.5.2
+
+# Health Checks
+py-healthcheck==1.10.1
+
+# Correlation IDs
+correlation-id==4.1.0
+
+# OpenAPI & Schema Generation
+openapi-spec-validator==0.7.1
+
+# Additional Security
+oauthlib==3.2.2
+authlib==1.3.0
+
+# JWT Tokens
+pyjwt==2.8.0
+
+# Password Security
+argon2-cffi==23.1.0
+
+# CORS & Headers
+python-cors==1.7.0
+
+# Request ID & Tracing
+opentelemetry-api==1.23.0
+opentelemetry-sdk==1.23.0
+opentelemetry-instrumentation-fastapi==0.44b0
+opentelemetry-exporter-jaeger==1.21.0
+
+# Circuit Breaker & Resilience
+pybreaker==1.1.0
+
+# Dependency Injection
+dependency-injector==4.41.0
+
+# Event Sourcing
+eventsourcing==9.2.18
+
+# Message Serialization
+msgpack==1.0.8
+orjson==3.9.15
+
+# Template Engine (for reports)
+jinja2==3.1.3
+
+# PDF Generation
+reportlab==4.1.0
+weasyprint==61.2
+
+# Excel Generation
+xlwt==1.3.0
+
+# Image Generation (charts, graphs)
+matplotlib==3.8.3
+seaborn==0.13.2
+plotly==5.18.0
+
+# QR Code Generation
+qrcode==7.4.2
+
+# Barcode Generation
+python-barcode==0.15.1
+
+# Calendar & Scheduling
+python-crontab==3.0.0
+croniter==2.0.1
+
+# Fuzzy String Matching
+fuzzywuzzy==0.18.0
+python-levenshtein==0.25.0
+
+# Currency & Finance
+py-moneyed==3.0
+
+# Phone Number Validation
+phonenumbers==8.13.31
+
+# URL Shortening
+pyshorteners==1.0.1
+
+# Social Media Integration
+tweepy==4.14.0
+
+# Payment Processing
+stripe==8.2.0
+
+# SMS & Communication
+twilio==9.0.1
+
+# Push Notifications
+pyfcm==1.5.4
+
+# File Upload & Storage
+python-multipart==0.0.9
+
+# Version Control Integration
+gitpython==3.1.42
+
+# Code Analysis
+radon==6.0.1
+xenon==0.9.1
+
+# Memory Profiling
+memory-profiler==0.61.0
+pympler==0.9
+
+# CPU Profiling
+py-spy==0.3.14
+
+# Database Connection Pooling
+sqlalchemy-pool==2.0.25
+
+# Environment Detection
+distro==1.9.0
+platform-detect==1.0.7
+
+# System Information
+py-cpuinfo==9.0.0
+
+# Hardware Detection
+pyudev==0.24.1
+
+# Process Management
+psutil==5.9.8
+
+# Lock Files & Concurrency
+filelock==3.13.1
+lockfile==0.12.2
+
+# Retry & Backoff
+backoff==2.2.1
+retrying==1.3.4
+
+# Plugin System
+pluggy==1.4.0
+stevedore==5.1.0
+
+# Dynamic Import
+importlib-metadata==7.0.1
+
+# Package Management
+pip-tools==7.4.0
+
+# Virtual Environment
+virtualenv==20.25.1
+
+# Container Integration
+python-on-whales==0.69.0
+
+# Cloud Function Support
+functions-framework==3.5.0
+
+# Serverless Framework
+serverless-python-requirements==6.1.0
+
+# Compliance & Audit
+audit-python-package==0.1.0
+
+# Data Privacy
+anonymizedf==1.0.1
+
+# GDPR Compliance
+django-gdpr==1.0.5
+
+# Data Masking
+faker==24.0.0
+
+# Data Classification
+presidio-analyzer==2.2.354
+presidio-anonymizer==2.2.354
